@@ -79,7 +79,7 @@ String makeApiEndpoint(CodeGenerator generator) {
     '        return HttpResponse::InternalServerError().body(format!(',
   );
   buffer.writeln('            "Error opening DuckDB database at {}: {}",');
-  buffer.writeln('            &data.duckdb_path,');
+  buffer.writeln('            data.duckdb_path,');
   buffer.writeln('            conn.err().unwrap(),');
   buffer.writeln('        ));');
   buffer.writeln('    }');
