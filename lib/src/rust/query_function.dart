@@ -15,9 +15,7 @@ String makeQueryFunction(CodeGenerator generator, {int? limit}) {
   final buffer = StringBuffer();
 
   // Function signature
-  buffer.writeln(
-    'pub fn get_data(conn: &Connection, ',
-  );
+  buffer.writeln('pub fn get_data(conn: &Connection, ');
   if (generator.onlyColumns.isNotEmpty) {
     buffer.write('query_filter: &QueryFilter,');
   }
@@ -57,18 +55,11 @@ String makeQueryFunction(CodeGenerator generator, {int? limit}) {
       case ColumnTypeDuckDB.decimal:
         if (column.isNullable) {
           buffer.writeln(
-            '        let $name: $rustType = match row.get_ref_unwrap($i) {\n'
-            '            duckdb::types::ValueRef::Decimal(v) => Some(v),\n'
-            '            duckdb::types::ValueRef::Null => None,\n'
-            '            _ => None,\n'
-            '        };',
+            '        let $name: Option<Decimal> = row.get::<usize, Option<Decimal>>($i)?;',
           );
         } else {
           buffer.writeln(
-            '        let $name: $rustType = match row.get_ref_unwrap($i) {\n'
-            '            duckdb::types::ValueRef::Decimal(v) => v,\n'
-            '            _ => Decimal::MIN,\n'
-            '        };',
+            '        let $name: Decimal = row.get::<usize, Decimal>($i)?;',
           );
         }
         break;
