@@ -66,7 +66,7 @@ String makeApiEndpoint(CodeGenerator generator) {
   final buffer = StringBuffer();
   buffer.writeln('#[get("${generator.apiRoute}")]');
   buffer.writeln(
-    'pub async fn get_data_api(query: web::Query<ApiQuery>, data: web::Data<XxxxArchive>) -> impl Responder {',
+    'pub async fn get_data_api(_user: crate::api::auth::AuthenticatedUser, query: web::Query<ApiQuery>, data: web::Data<XxxxArchive>) -> impl Responder {',
   );
   buffer.writeln('    let conn = open_with_retry(');
   buffer.writeln('        &data.duckdb_path,');
