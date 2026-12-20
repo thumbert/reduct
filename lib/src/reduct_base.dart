@@ -61,13 +61,13 @@ class CodeGenerator {
   /// [columns] if [onlyFilters] is provided.
   late final List<Column> onlyColumns;
 
-  /// Custom Rust functions for handling zoned serialization and
+  /// Custom Rust functions for handling zoned datetime serialization and
   /// deserialization. The keys are timezone names, e.g. 'America/New_York',
   /// and the values are the Rust code snippets for the serde attributes to be
   /// applied to zoned fields.
   late final Map<String, String> customZonedSerdeFunctions;
 
-  /// default Rust functions for handling zoned serialization and
+  /// Default Rust functions for handling zoned datetime serialization and
   /// deserialization.
   static const Map<String, String> defaultCustomZonedSerdeFunctions = {
     'America/New_York': '''#[serde(

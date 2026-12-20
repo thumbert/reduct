@@ -1,8 +1,8 @@
 #[derive(Debug, Deserialize)]
 pub struct ApiQuery {
-    pub hour_beginning: Option<Zoned>,
-    pub hour_beginning_gte: Option<Zoned>,
-    pub hour_beginning_lt: Option<Zoned>,
+    pub hour_beginning: Option<ZonedDateTime>,
+    pub hour_beginning_gte: Option<ZonedDateTime>,
+    pub hour_beginning_lt: Option<ZonedDateTime>,
     pub resource_type: Option<ResourceType>,
     pub resource_type_in: Option<String>,
     pub id: Option<u32>,

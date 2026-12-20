@@ -36,7 +36,7 @@ FROM basic WHERE 1=1
     let mut stmt = conn.prepare(&query)?;
     let rows = stmt.query_map([], |row| {
         let _micros0: i64 = row.get::<usize, i64>(0)?;
-        let hour_beginning = Zoned::new(
+        let hour_beginning = ZonedDateTime::new(
                  Timestamp::from_microsecond(_micros0).unwrap(),
                  TimeZone::get("America/New_York").unwrap()
         );

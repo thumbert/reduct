@@ -38,9 +38,9 @@ pub struct QueryFilter {
       final queryStruct = makeQueryFilterStruct(columns);
       final expected = '''#[derive(Debug, Default, Deserialize)]
 pub struct QueryFilter {
-    pub hour_beginning: Option<Zoned>,
-    pub hour_beginning_gte: Option<Zoned>,
-    pub hour_beginning_lt: Option<Zoned>,
+    pub hour_beginning: Option<ZonedDateTime>,
+    pub hour_beginning_gte: Option<ZonedDateTime>,
+    pub hour_beginning_lt: Option<ZonedDateTime>,
 }
 ''';
       expect(queryStruct, expected);
@@ -167,17 +167,17 @@ impl QueryFilterBuilder {
         self.inner
     }
 
-    pub fn hour_beginning(mut self, value: Zoned) -> Self {
+    pub fn hour_beginning(mut self, value: ZonedDateTime) -> Self {
         self.inner.hour_beginning = Some(value);
         self
     }
 
-    pub fn hour_beginning_gte(mut self, value: Zoned) -> Self {
+    pub fn hour_beginning_gte(mut self, value: ZonedDateTime) -> Self {
         self.inner.hour_beginning_gte = Some(value);
         self
     }
 
-    pub fn hour_beginning_lt(mut self, value: Zoned) -> Self {
+    pub fn hour_beginning_lt(mut self, value: ZonedDateTime) -> Self {
         self.inner.hour_beginning_lt = Some(value);
         self
     }

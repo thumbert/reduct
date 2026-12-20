@@ -51,7 +51,7 @@ String addApiImports(List<Column> columns, {required String apiRoute}) {
     buffer.writeln('use jiff::Timestamp;');
   }
   if (hasTimestamptz) {
-    buffer.writeln('use jiff::{Zoned, tz::TimeZone};');
+    buffer.writeln('use jiff::{ZonedDateTime, tz::TimeZone};');
   }
 
   buffer.writeln();

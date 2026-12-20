@@ -1,8 +1,11 @@
 TODO:
  - Implement required filters, that is filters without which the URL is invalid. Give example!
  - Fix all tests!
- - For a Rust Zoned field, add the annotation to serialize and deserialize 
+ - For a Rust ZonedDateTime field, add the annotation to serialize and deserialize
    the field to skip the explicit timezone  
+
+# 2026-12-19
+- Support jiff 1.0
 
 # 2026-12-06 (version 0.6.0)
 - Support DuckDB 2.0.0 with the rust_decimal feature.   

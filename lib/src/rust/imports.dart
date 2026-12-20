@@ -63,7 +63,7 @@ String addImports(CodeGenerator generator) {
     buffer.writeln('use jiff::Timestamp;');
   }
   if (hasTimestamptz) {
-    buffer.writeln('use jiff::{Zoned, tz::TimeZone};');
+    buffer.writeln('use jiff::{ZonedDateTime, tz::TimeZone};');
     buffer.writeln('use crate::utils::serde_helpers::*;');
   }
 

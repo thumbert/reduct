@@ -21,7 +21,23 @@ CREATE TABLE IF NOT EXISTS tbl (
       // print(actual);
       var expected = File('test/_golden/api_query.rs.gold').readAsStringSync();
       expect(actual, expected);
+
     });
+  });
+
+  test('uses jiff 1.0 ZonedDateTime APIs', () {
+    final columns = getColumns(
+      '''
+CREATE TABLE tbl (
+    hour_beginning TIMESTAMPTZ NOT NULL,
+);
+''',
+      timezoneName: 'America/New_York',
+    );
+
+    final imports = addApiImports(columns, apiRoute: '/tbl');
+    expect(imports, contains('use jiff::{ZonedDateTime, tz::TimeZone};'));
+    expect(makeApiQueryStruct(columns), contains('Option<ZonedDateTime>'));
   });
 
   test('test impl ApiQuery for date column', () {

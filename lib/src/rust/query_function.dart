@@ -123,7 +123,7 @@ String makeQueryFunction(CodeGenerator generator, {int? limit}) {
             '        let _micros$i: Option<i64> = row.get::<usize, Option<i64>>($i)?;',
           );
           buffer.writeln(
-            '        let $name = _micros$i.map(|micros| Zoned::new(\n'
+            '        let $name = _micros$i.map(|micros| ZonedDateTime::new(\n'
             '                 Timestamp::from_microsecond(micros).unwrap(),\n'
             '                 TimeZone::get("${column.timezoneName}").unwrap()\n'
             '        ));',
@@ -133,7 +133,7 @@ String makeQueryFunction(CodeGenerator generator, {int? limit}) {
             '        let _micros$i: i64 = row.get::<usize, i64>($i)?;',
           );
           buffer.writeln(
-            '        let $name = Zoned::new(\n'
+            '        let $name = ZonedDateTime::new(\n'
             '                 Timestamp::from_microsecond(_micros$i).unwrap(),\n'
             '                 TimeZone::get("${column.timezoneName}").unwrap()\n'
             '        );',

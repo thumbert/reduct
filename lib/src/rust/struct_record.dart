@@ -19,7 +19,7 @@ String makeStruct(CodeGenerator generator) {
       buffer.writeln(
         '    #[serde(with = "rust_decimal::serde::float_option")]',
       );
-    } else if (rustType == 'Zoned') {
+    } else if (rustType == 'ZonedDateTime') {
       final serdeAttr = generator
           .customZonedSerdeFunctions[generator.timezoneName ?? 'default'];
       if (serdeAttr != null) {
