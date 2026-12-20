@@ -38,15 +38,16 @@ String makeClientTest(CodeGenerator generator) {
   );
   buffer.writeln();
 
-  buffer.writeln("Future<void> tests(String rootUrl) async {");
+  buffer.writeln("Future<void> tests() async {");
   buffer.writeln("  group('Client tests for ${generator.apiRoute}', () {");
   buffer.writeln("    test('Query records test', () async {");
   buffer.writeln("      final records = await client.queryRecords(");
   if (generator.onlyColumns.isNotEmpty) {
     buffer.writeln("        filter: client.QueryFilter(),");
   }
+  buffer.writeln("        accessToken: dotenv.env['BUST_TOKEN'],");
   buffer.writeln("        limit: 5,");
-  buffer.writeln("        rootUrl: rootUrl,");
+  buffer.writeln("        rootUrl: dotenv.env['RUST_SERVER'],");
   buffer.writeln("      );");
   buffer.writeln("      expect(records.length, 5);");
   buffer.writeln("    });");
@@ -59,8 +60,7 @@ String makeClientTest(CodeGenerator generator) {
   if (hasTimestamptz) {
     buffer.writeln("  initializeTimeZones();");
   }
-  buffer.writeln("  final rootUrl = dotenv.env['RUST_SERVER'];");
-  buffer.writeln("  await tests(rootUrl);");
+  buffer.writeln("  await tests();");
   buffer.writeln("}");
 
   return buffer.toString();
