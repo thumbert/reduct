@@ -68,6 +68,7 @@ String makeQueryRecordsFunction(CodeGenerator generator) {
     'Future<List<Record>> queryRecords({'
     ' required QueryFilter filter, '
     ' required String rootUrl, '
+    ' String? accessToken, '
     ' int? limit, '
     ' http.Client? client, '
     '}) async {',
@@ -81,7 +82,11 @@ String makeQueryRecordsFunction(CodeGenerator generator) {
   buffer.writeln('    path: \'${generator.apiRoute}\',');
   buffer.writeln('    queryParameters: queryParams,');
   buffer.writeln('  );');
-  buffer.writeln('  final response = await client.get(uri);');
+  buffer.writeln('  final headers = <String, String>{};');
+  buffer.writeln('  if (accessToken != null) {');
+  buffer.writeln('    headers[\'Authorization\'] = \'Bearer \$accessToken\';');
+  buffer.writeln('  }');
+  buffer.writeln('  final response = await client.get(uri, headers: headers);');
   buffer.writeln('  if (response.statusCode != 200) {');
   buffer.writeln(
     '    throw Exception(\'Failed to load records: \${response.statusCode}\');',

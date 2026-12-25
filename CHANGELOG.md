@@ -4,6 +4,9 @@ TODO:
  - For a Rust ZonedDateTime field, add the annotation to serialize and deserialize
    the field to skip the explicit timezone  
 
+# 2026-12-26
+- Finish the implementation for authentication in the Dart client
+
 # 2026-12-20
 - Add authentication token support for the Dart client
 
